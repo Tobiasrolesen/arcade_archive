@@ -1,5 +1,6 @@
 package dk.zealand.arcadearchive.application;
 
+import dk.zealand.arcadearchive.application.SimpleValidation.SimpleValidation;
 import dk.zealand.arcadearchive.domain.ArcadeGame;
 import dk.zealand.arcadearchive.domain.ArcadeGameRepository;
 import org.springframework.stereotype.Service;
@@ -11,9 +12,11 @@ import java.util.Optional;
 public class ArcadeGameService {
 
     private final ArcadeGameRepository arcadeGameRepository;
+    private final SimpleValidation validation;
 
-    public ArcadeGameService(ArcadeGameRepository arcadeGameRepository) {
+    public ArcadeGameService(ArcadeGameRepository arcadeGameRepository, SimpleValidation validation) {
         this.arcadeGameRepository = arcadeGameRepository;
+        this.validation = validation;
     }
 
     public List<ArcadeGame> getAllGames() {
@@ -25,6 +28,8 @@ public class ArcadeGameService {
     }
 
     public void createGame(ArcadeGame arcadeGame) {
+        validation.validate(arcadeGame);
+
         arcadeGameRepository.save(arcadeGame);
     }
 

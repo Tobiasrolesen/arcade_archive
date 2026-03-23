@@ -1,66 +1,16 @@
-# Arcade archive
+Klassernes formål:
 
-Et skeletprojekt til undervisning i:
+- ArcadeGame
+ArcadeGame har til formål at være systemets kerne. Det er her vi har vores modeller, med intern domæneregler (fx moms på varer).
 
-- Spring Boot
-- MySQL
-- ren JDBC med JdbcTemplate
-- clean architecture
-- CRUD
-- Thymeleaf
+· IArcadeGameRepository
+IArcadeGameRepository er vores Interface som sikre rigige metoder i vores database lag. Det er vigtigt så vi ikke glemmer essentially metoder
 
-Projektet handler om klassiske arkadespil fra 80'erne og 90'erne.
+· ArcadeGameService
+ArcadeGameService har til formål at være systemets validering og kobler mellem vores controller (USER lag) og vores db (EXTERNAL INTERFACES)
 
-## Formål
+· JdbcArcadeGameRepository
+JDBCArcadeGameRepository har til formål at være systemets DB forbindelse. Det er her vi laver forespørgerelser til databasen.
 
-De studerende skal lære at koble en MySQL-database til en Spring Boot-applikation uden brug af ORM.
-
-I dette projekt arbejder vi med tabellen `arcade_games`, som indeholder data om arkadespil.
-
-Projektet er bevidst lavet som et skelet:
-
-- read er implementeret
-- create, update og delete mangler og skal laves af de studerende
-
-## Arkitektur
-
-Projektet er opdelt i lag:
-
-### domain
-Indeholder domænemodellen og repository-interfacet.
-
-- `ArcadeGame`
-- `ArcadeGameRepository`
-
-### application
-Indeholder service-laget.
-
-- `ArcadeGameService`
-
-### infrastructure
-Indeholder databasekoden.
-
-- `JdbcArcadeGameRepository`
-
-### web
-Indeholder controlleren og koblingen til Thymeleaf.
-
-- `ArcadeGameController`
-
-## Teknologier
-
-- Java 17
-- Spring Boot
-- Thymeleaf
-- MySQL
-- JdbcTemplate
-- Maven
-
-## Sådan kommer du i gang
-
-### 1. Opret databasen i MySQL
-
-Kør dette i MySQL:
-
-```sql
-CREATE DATABASE arcade_archive;
+· ArcadeGameController
+ArcadeGameController har til formål at være vores kommunikator fra vores UI. Der kaldes metoder i controlleren som behandler handlinger i UI. ALTID løs kobling

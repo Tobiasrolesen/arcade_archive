@@ -67,24 +67,47 @@ public class JdbcArcadeGameRepository implements ArcadeGameRepository {
 
     @Override
     public void save(ArcadeGame arcadeGame) {
-        // TODO:
-        // Lav SQL til INSERT
-        // Brug jdbcTemplate.update(...)
-        throw new UnsupportedOperationException("save() er ikke implementeret endnu");
+        String sql = """
+                INSERT INTO arcade_games (title, release_year, genre, manufacturer, players, active)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """;
+
+        jdbcTemplate.update(
+                sql,
+                arcadeGame.getTitle(),
+                arcadeGame.getReleaseYear(),
+                arcadeGame.getGenre(),
+                arcadeGame.getManufacturer(),
+                arcadeGame.getPlayers(),
+                arcadeGame.isActive()
+        );
     }
 
     @Override
     public void update(ArcadeGame arcadeGame) {
-        // TODO:
-        // Lav SQL til UPDATE
-        // Husk WHERE id = ?
-        throw new UnsupportedOperationException("update() er ikke implementeret endnu");
+        String sql = """
+                UPDATE arcade_games SET title = ?, release_year = ?, genre = ?, manufacturer = ?, players = ?, active = ? WHERE id = ?
+                """;
+
+        jdbcTemplate.update(
+                sql,
+                arcadeGame.getTitle(),
+                arcadeGame.getReleaseYear(),
+                arcadeGame.getGenre(),
+                arcadeGame.getManufacturer(),
+                arcadeGame.getPlayers(),
+                arcadeGame.isActive(),
+                arcadeGame.getId()
+        );
     }
 
     @Override
     public void deleteById(int id) {
-        // TODO:
-        // Lav SQL til DELETE
-        throw new UnsupportedOperationException("deleteById() er ikke implementeret endnu");
+        String sql = """
+                DELETE FROM arcade_games
+                where  id = ?
+                """;
+
+        jdbcTemplate.update(sql, id);
     }
 }
